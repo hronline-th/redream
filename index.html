@@ -74,23 +74,16 @@
   .file-btn { flex: none; background: var(--brand); color: #fff; font-weight: 600; font-size: 14px; padding: 8px 12px; border-radius: 8px; }
   .file-name { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
   .file-pick.has-file .file-name { color: var(--text); }
-  .mi-name { font-size: 18px; font-weight: 600; margin: 0; }
-  .mi-sub { color: var(--muted); font-size: 14px; margin: 2px 0 0; }
-  .mi-bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
-  .mi-bar > i { display: block; height: 100%; background: var(--brand); border-radius: 999px; transition: width .3s; }
-  .mi-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .mi-row:last-child { border-bottom: 0; }
-  .mi-row .t { font-weight: 500; }
-  .mi-row .s { font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .mi-row .s.bad { color: #A1262A; }
-  .mi-row .act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex: none; }
-  .pill.none { background: #EEF1F6; color: var(--muted); }
-  .pill.resend { background: #FDECEC; color: #A1262A; }
-  .flash { background: #E7F6EC; color: #127A3E; border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 12px; }
-  .ct-text { white-space: pre-wrap; font-size: 14px; line-height: 1.7; max-height: 46vh; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #FBFDFF; margin: 10px 0 14px; }
-  .ct-pad { border: 1px dashed var(--brand); border-radius: 10px; background: #fff; touch-action: none; }
-  .ct-pad canvas { display: block; width: 100%; height: 150px; touch-action: none; }
-  .ct-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .pf-avatar { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto 10px; background: #D6E6FF; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+  .pf-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .pf-name { font-size: 18px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+  .pf-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .pf-row:last-of-type { border-bottom: 0; }
+  .pf-row span { color: var(--muted); font-size: 14px; flex: none; }
+  .pf-row b { font-weight: 500; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+  .flash { background: #E7F6EC; color: #127A3E; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--text); resize: vertical; }
+  textarea:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
   .ver { text-align: center; font-size: 12px; color: var(--muted); margin: 16px 0 8px; }
   .row { display: flex; gap: 8px; }
   .row > * { flex: 1; }
@@ -318,13 +311,15 @@
           <li>บัญชี LINE ของคุณ (รหัสผู้ใช้ LINE)</li>
           <li>เบอร์โทรศัพท์ วันเกิด และเลขบัตร 4 ตัวท้าย เพื่อยืนยันตัวตน</li>
           <li>ข้อมูลการทำงานที่คุณส่งผ่านระบบ เช่น การลา การลงเวลา และคำขอเอกสาร</li>
-          <li>รูปถ่ายตอนลงเวลาเข้า-ออกงาน (เก็บ 90 วันแล้วลบ) และลายเซ็นอิเล็กทรอนิกส์ในสัญญาจ้าง (เฉพาะพนักงาน Full-time)</li>
-          <li>เอกสารที่คุณส่งผ่านเมนู "ข้อมูลของฉัน" เช่น บัตรประชาชน ทะเบียนบ้าน หน้าบุ๊คแบงก์ วุฒิการศึกษา และรูปถ่าย (เก็บในที่เก็บเฉพาะของฝ่ายบุคคล และลบเมื่อพ้นระยะเวลาที่กำหนดหลังพ้นสภาพพนักงาน)</li>
+          <li>รูปถ่ายตอนลงเวลาเข้า-ออกงาน (เก็บ 90 วันแล้วลบ)</li>
+          <li>ข้อมูลในเมนู "ข้อมูลของฉัน" ได้แก่ ชื่อที่แสดง ชื่อเล่น อีเมล ที่อยู่ปัจจุบัน และรูปโปรไฟล์ (รูปเห็นได้เฉพาะคุณและฝ่ายบุคคล)</li>
+          <li>ชื่อ ความสัมพันธ์ และเบอร์โทรศัพท์ของผู้ติดต่อกรณีฉุกเฉิน (โปรดแจ้งให้บุคคลนั้นทราบก่อนให้ข้อมูล)</li>
         </ul>
         <h2>วัตถุประสงค์</h2>
         <ul>
           <li>ยืนยันว่าคุณเป็นพนักงานของบริษัท และเชื่อมบัญชี LINE กับข้อมูลพนักงาน</li>
           <li>ให้บริการด้านงานบุคคล เช่น การลา การลงเวลา ตารางงาน และคำขอเอกสาร</li>
+          <li>ติดต่อคุณ หรือผู้ติดต่อกรณีฉุกเฉินเมื่อจำเป็น</li>
         </ul>
         <h2>การเก็บรักษาและสิทธิของคุณ</h2>
         <ul>
@@ -579,76 +574,76 @@
     </div>
   </section>
 
-  <!-- Coming soon -->
-  <!-- My information: documents -->
+  <!-- My profile: view -->
   <section id="s-myinfo" class="screen">
     <div class="stack">
-      <div class="card">
-        <p class="mi-name" id="mi-name"></p>
-        <p class="mi-sub" id="mi-sub"></p>
-        <div class="flash" id="mi-flash" hidden></div>
-        <div id="mi-contract" hidden style="margin-top:14px">
-          <div class="ct-card">
-            <div><b>สัญญาจ้าง</b><div class="muted" id="mi-contract-sub"></div></div>
-            <div class="act" style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
-              <span class="pill" id="mi-contract-pill"></span>
-              <button class="sm" id="btn-mi-contract">อ่านและลงนาม</button>
-            </div>
-          </div>
+      <div class="flash" id="pf-flash" hidden></div>
+      <div class="card center">
+        <div class="pf-avatar">
+          <svg id="pf-noimg" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="30" r="17" fill="#2F74D9"/><path d="M8 80c2-22 16-30 32-30s30 8 32 30z" fill="#2F74D9"/></svg>
+          <img id="pf-img" alt="รูปโปรไฟล์" hidden>
         </div>
-        <div style="margin-top:14px"><b>เอกสารของฉัน</b> <span class="muted" id="mi-count"></span></div>
-        <div class="mi-bar"><i id="mi-bar"></i></div>
-        <div id="mi-list"></div>
-        <p class="muted" style="margin-top:12px">ไฟล์ที่ส่งเห็นได้เฉพาะฝ่ายบุคคล คุณจะเห็นเพียงสถานะของแต่ละรายการ</p>
+        <p class="pf-name" id="pf-name"></p>
+        <div class="muted" id="pf-nick"></div>
+        <input type="file" id="pf-file" class="file-input" accept="image/*">
+        <button class="secondary sm" id="btn-pf-photo" style="margin-top:12px">เปลี่ยนรูป</button>
+        <div class="error" id="pf-photo-error"></div>
       </div>
+      <div class="card">
+        <h2>ข้อมูลการทำงาน</h2>
+        <div class="pf-row"><span>ชื่อตามเอกสาร</span><b id="pf-official"></b></div>
+        <div class="pf-row"><span>รหัสพนักงาน</span><b id="pf-id"></b></div>
+        <div class="pf-row"><span>ตำแหน่ง</span><b id="pf-position"></b></div>
+        <div class="pf-row"><span>ที่ทำงาน</span><b id="pf-workplace"></b></div>
+        <div class="pf-row"><span>ประเภทพนักงาน</span><b id="pf-type"></b></div>
+        <div class="pf-row"><span>วันเริ่มงาน</span><b id="pf-start"></b></div>
+        <div class="pf-row"><span>อายุงาน</span><b id="pf-service"></b></div>
+        <p class="hint">แก้ไขได้โดยฝ่ายบุคคลเท่านั้น หากไม่ถูกต้อง กรุณาติดต่อ HR</p>
+      </div>
+      <div class="card">
+        <h2>ข้อมูลติดต่อ</h2>
+        <div class="pf-row"><span>เบอร์โทรศัพท์</span><b id="pf-phone"></b></div>
+        <div class="pf-row"><span>อีเมล</span><b id="pf-email"></b></div>
+        <div class="pf-row"><span>ที่อยู่ปัจจุบัน</span><b id="pf-address"></b></div>
+      </div>
+      <div class="card">
+        <h2>ผู้ติดต่อกรณีฉุกเฉิน</h2>
+        <div class="pf-row"><span>ชื่อ</span><b id="pf-ename"></b></div>
+        <div class="pf-row"><span>ความสัมพันธ์</span><b id="pf-erel"></b></div>
+        <div class="pf-row"><span>เบอร์โทรศัพท์</span><b id="pf-ephone"></b></div>
+      </div>
+      <button id="btn-pf-edit" style="margin-top:0">แก้ไขข้อมูลของฉัน</button>
     </div>
   </section>
 
-  <section id="s-contract" class="screen">
-    <div class="stack">
-      <div class="card">
-        <h1>สัญญาจ้าง</h1>
-        <p class="muted" id="ct-sub"></p>
-        <div class="ct-text" id="ct-text"></div>
-        <div id="ct-sign-wrap">
-          <label class="check"><input type="checkbox" id="ct-agree"> ฉันได้อ่านสัญญาจ้างฉบับนี้ครบถ้วนและยอมรับตามที่ระบุ</label>
-          <span class="field-label">ลายเซ็นของคุณ (เซ็นด้วยนิ้วในกรอบ)</span>
-          <div class="ct-pad"><canvas id="ct-canvas" width="600" height="300"></canvas></div>
-          <button class="secondary sm" id="ct-clear" style="margin-top:8px">ล้างลายเซ็น</button>
-          <label for="ct-id4">เลขท้ายบัตรประชาชน 4 หลัก (ยืนยันตัวตน)</label>
-          <input type="text" id="ct-id4" maxlength="4" autocomplete="off" inputmode="text">
-          <div class="error" id="ct-error"></div>
-          <button id="btn-ct-sign">ลงนามสัญญา</button>
-        </div>
-        <div id="ct-signed" hidden>
-          <div class="ck-ok" id="ct-signed-text"></div>
-          <button id="btn-ct-dl" style="margin-top:10px">ดาวน์โหลดสำเนา (PDF)</button>
-          <div class="error" id="ct-dl-error"></div>
-        </div>
-        <button class="secondary" id="btn-ct-back">ย้อนกลับ</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="s-upload" class="screen">
+  <!-- My profile: edit -->
+  <section id="s-myedit" class="screen">
     <div class="card">
-      <h1 id="up-title"></h1>
-      <p class="muted" id="up-hint"></p>
-      <div id="up-label-wrap" hidden>
-        <label for="up-label">ชื่อเอกสาร</label>
-        <input type="text" id="up-label" maxlength="60" placeholder="เช่น ใบขับขี่">
-      </div>
-      <span class="field-label">ไฟล์</span>
-      <label class="file-pick" for="up-file">
-        <span class="file-btn">ถ่ายรูปหรือเลือกไฟล์</span>
-        <span class="file-name" id="up-file-name">ยังไม่ได้เลือกไฟล์</span>
-      </label>
-      <input type="file" id="up-file" class="file-input">
-      <p class="hint" id="up-file-hint"></p>
-      <label class="check"><input type="checkbox" id="up-consent"> ฉันยินยอมให้บริษัทเก็บเอกสารนี้เพื่อการจ้างงานและการจ่ายเงินเดือน ตามประกาศความเป็นส่วนตัว</label>
-      <div class="error" id="up-error"></div>
-      <button id="btn-up-send">ส่งให้ HR</button>
-      <button class="secondary" id="btn-up-back">ย้อนกลับ</button>
+      <h1>แก้ไขข้อมูลของฉัน</h1>
+      <label for="pe-display_first_name">ชื่อที่แสดง</label>
+      <input type="text" id="pe-display_first_name" maxlength="60">
+      <label for="pe-display_last_name">นามสกุลที่แสดง</label>
+      <input type="text" id="pe-display_last_name" maxlength="60">
+      <p class="hint">พิมพ์ภาษาไทยหรืออังกฤษก็ได้ ไม่เปลี่ยนชื่อในสัญญาและเอกสารทางการ</p>
+      <label for="pe-nickname">ชื่อเล่น</label>
+      <input type="text" id="pe-nickname" maxlength="30">
+      <label for="pe-phone">เบอร์โทรศัพท์</label>
+      <input type="tel" id="pe-phone" inputmode="tel" maxlength="25">
+      <label for="pe-email">อีเมล</label>
+      <input type="email" id="pe-email" inputmode="email" autocapitalize="none" maxlength="100">
+      <label for="pe-current_address">ที่อยู่ปัจจุบัน</label>
+      <textarea id="pe-current_address" rows="3" maxlength="300"></textarea>
+      <h2 style="margin-top:20px">ผู้ติดต่อกรณีฉุกเฉิน</h2>
+      <label for="pe-emergency_name">ชื่อ-นามสกุล</label>
+      <input type="text" id="pe-emergency_name" maxlength="100">
+      <label for="pe-emergency_relation">ความสัมพันธ์</label>
+      <select id="pe-emergency_relation"></select>
+      <label for="pe-emergency_phone">เบอร์โทรศัพท์</label>
+      <input type="tel" id="pe-emergency_phone" inputmode="tel" maxlength="25">
+      <div class="note" style="margin-top:16px">เมื่อกดบันทึก ข้อมูลจะเปลี่ยนทันที และแจ้งฝ่ายบุคคลให้ทราบ</div>
+      <div class="error" id="pe-error"></div>
+      <button id="btn-pe-save">บันทึก</button>
+      <button class="secondary" id="btn-pe-cancel">ยกเลิก</button>
     </div>
   </section>
 
@@ -675,7 +670,7 @@
     </div>
   </section>
   <div id="debug" hidden></div>
-  <p class="ver" id="ver" hidden>HR onLine · v0.11.2</p>
+  <p class="ver" id="ver" hidden>HR onLine · v0.12.0</p>
 </main>
 
 <script>
@@ -709,7 +704,7 @@
     BUSY: 'ระบบมีผู้ใช้งานจำนวนมาก กรุณาลองใหม่อีกครั้งในอีกสักครู่',
     BAD_REQUEST: 'ส่งข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง',
     DAILY_LIMIT: 'วันนี้ส่งคำขอครบจำนวนที่กำหนดแล้ว กรุณาติดต่อฝ่ายบุคคล หรือลองใหม่พรุ่งนี้',
-    NOT_REGISTERED: 'กรุณาลงทะเบียนก่อน ที่เมนู "ข้อมูลของฉัน"',
+    NOT_REGISTERED: 'กรุณาลงทะเบียนก่อน ที่เมนู "เข้าสู่ระบบ"',
     LEAVE_TYPE_NOT_ALLOWED: 'ประเภทการลานี้ยื่นเองไม่ได้ กรุณาติดต่อฝ่ายบุคคล',
     HALF_DAY_NOT_ALLOWED: 'ประเภทการลานี้ลาครึ่งวันไม่ได้',
     INVALID_DATES: 'กรุณาเลือกวันที่ให้ครบ',
@@ -740,24 +735,16 @@
     NEWS_NOT_NEEDED: 'ประกาศนี้ไม่ต้องรับทราบสำหรับคุณ',
     CLOCK_NOT_READY: 'ยังไม่ได้ตั้งค่าตำแหน่งร้านของคุณ กรุณาแจ้งฝ่ายบุคคล',
     NOT_ALLOWED: 'กรุณาติดต่อ HR',
-    CONTRACT_NOT_FOUND: 'ไม่พบสัญญาจ้างของคุณ กรุณาติดต่อฝ่ายบุคคล',
-    CONTRACT_NOT_COMPLETE: 'สัญญายังไม่ครบทั้งสองฝ่าย จะดาวน์โหลดได้เมื่อบริษัทลงนามแล้ว',
-    CONTRACT_PROBLEM: 'เปิดสัญญาไม่ได้ในขณะนี้ กรุณาลองใหม่ หรือแจ้งฝ่ายบุคคล',
-    CONTRACT_AGREE_REQUIRED: 'กรุณาติ๊กยืนยันว่าได้อ่านและยอมรับสัญญา',
-    CONTRACT_ALREADY_SIGNED: 'สัญญานี้ลงนามไปแล้ว',
-    CONTRACT_CHANGED: 'สัญญามีการเปลี่ยนแปลง กรุณาปิดแล้วเปิดหน้านี้ใหม่',
-    SIGNATURE_BAD: 'ลายเซ็นไม่ถูกต้อง กรุณาล้างแล้วเซ็นใหม่',
-    ID_MISMATCH: 'เลขท้ายบัตรไม่ตรงกับข้อมูลในระบบ กรุณาตรวจสอบอีกครั้ง',
     PHOTO_REQUIRED: 'กรุณาถ่ายรูปก่อนลงเวลา',
     PHOTO_BAD: 'รูปไม่ถูกต้อง กรุณาถ่ายใหม่',
     PHOTO_FAILED: 'บันทึกรูปไม่สำเร็จ กรุณาลองใหม่ หากยังไม่ได้ให้แจ้งฝ่ายบุคคล',
-    EMPDOC_BAD_TYPE: 'ไฟล์ต้องเป็นรูป (JPG, PNG) หรือ PDF (รูปภาพถ่ายต้องเป็นรูปเท่านั้น)',
-    EMPDOC_TOO_LARGE: 'ไฟล์ใหญ่เกินไป กรุณาใช้ไฟล์ไม่เกิน 5 MB',
-    EMPDOC_TYPE: 'เอกสารประเภทนี้ไม่ต้องส่ง',
-    DOC_LOCKED: 'HR ตรวจเอกสารนี้แล้ว หากต้องการเปลี่ยน กรุณาติดต่อ HR',
-    DOC_LIMIT: 'ส่งครบจำนวนไฟล์ของเอกสารนี้แล้ว',
-    LABEL_REQUIRED: 'กรุณาระบุชื่อเอกสาร',
-    EMPDOC_NOT_READY: 'ระบบรับเอกสารยังไม่พร้อม กรุณาแจ้งฝ่ายบุคคล',
+    PHONE_REQUIRED: 'กรุณากรอกเบอร์โทรศัพท์',
+    PHONE_INVALID: 'เบอร์โทรศัพท์ไม่ถูกต้อง กรุณากรอกตัวเลข 9-15 หลัก',
+    EMAIL_INVALID: 'อีเมลไม่ถูกต้อง',
+    PROFILE_TOO_LONG: 'ข้อความยาวเกินไป',
+    PROFILE_LIMIT: 'แก้ไขหลายครั้งเกินไป กรุณาลองใหม่ภายหลัง หรือติดต่อฝ่ายบุคคล',
+    PROFILE_NOT_READY: 'ระบบแก้ไขข้อมูลยังไม่พร้อม กรุณาแจ้งฝ่ายบุคคล',
+    PROFILE_PHOTO_BAD: 'ใช้รูปนี้ไม่ได้ กรุณาเลือกรูปอื่น',
     NETWORK: 'เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'
   };
 
@@ -877,205 +864,148 @@
     return '';
   }
 
-  // ---------- My information: employee documents ----------
-  const MI_STATE = { none: 'ยังไม่ส่ง', submitted: 'รอ HR ตรวจ', approved: 'HR ตรวจแล้ว', resend: 'ขอให้ส่งใหม่' };
-  let miInfo = null, miDoc = null, miFlash = '';
+  // ---------- My profile ----------
+  const PF_FIELDS = ['display_first_name', 'display_last_name', 'nickname', 'phone', 'email', 'current_address', 'emergency_name', 'emergency_relation', 'emergency_phone'];
+  let pfInfo = null, pfBusy = false;
 
   async function loadMyInfo() {
     $('loading-text').textContent = 'กำลังโหลด…';
     const r = await callEngine({ action: 'myInfo' });
     if (!r.ok) return notOk(r);
-    if (r.notReady) { showError(MESSAGES.EMPDOC_NOT_READY); return r; }
-    renderMyInfo(r);
-    const note = menuNote(r);
-    if (note) { miFlash = note.replace(/^ · /, ''); renderMyInfo(r); }
+    renderProfile(r);
+    pfFlash(menuNote(r).replace(/^ · /, ''));
     show('s-myinfo');
+    if (r.hasPhoto) loadPhoto();   // after the screen is showing, so the page does not wait for the picture
     return r;
   }
 
-  function renderMyInfo(r) {
-    miInfo = r;
-    $('mi-name').textContent = r.name;
-    $('mi-sub').textContent = r.employeeId + ' · ' + r.store + ' · ' + r.typeLabel;
-    $('mi-flash').hidden = !miFlash;
-    $('mi-flash').textContent = miFlash;
-    $('mi-count').textContent = r.progress.done + ' / ' + r.progress.total;
-    $('mi-bar').style.width = (r.progress.total ? Math.round(100 * r.progress.done / r.progress.total) : 0) + '%';
-    const ct = r.contract;
-    $('mi-contract').hidden = !ct;
-    if (ct) {
-      const st = ct.status;
-      $('mi-contract-pill').textContent = st === 'completed' ? 'ครบทั้งสองฝ่าย' : (st === 'signed' ? 'รอบริษัทลงนาม' : 'รอคุณลงนาม');
-      $('mi-contract-pill').className = 'pill ' + (st === 'completed' ? 'approved' : 'submitted');
-      $('mi-contract-sub').textContent = st === 'completed' ? (ct.completedAt ? 'เสร็จสมบูรณ์เมื่อ ' + ct.completedAt : '')
-        : (st === 'signed' ? (ct.signedAt ? 'คุณลงนามเมื่อ ' + ct.signedAt : '') : 'กรุณาอ่านและลงนาม');
-      $('btn-mi-contract').textContent = st === 'ready' ? 'อ่านและลงนาม' : 'ดูสัญญา';
-    }
-    const list = $('mi-list');
-    list.innerHTML = '';
-    r.docs.forEach(d => {
-      const row = document.createElement('div'); row.className = 'mi-row';
-      const left = document.createElement('div');
-      const t = document.createElement('div'); t.className = 't'; t.textContent = d.name + (d.required ? '' : ' (ถ้ามี)');
-      const sub = document.createElement('div'); sub.className = 's' + (d.state === 'resend' ? ' bad' : '');
-      sub.textContent = d.state === 'resend' ? (d.note || 'กรุณาส่งไฟล์ใหม่') : (d.multi && d.count ? 'ส่งแล้ว ' + d.count + ' ไฟล์' : (d.state === 'none' ? d.hint : ''));
-      left.append(t); if (sub.textContent) left.append(sub);
-      const act = document.createElement('div'); act.className = 'act';
-      const pill = document.createElement('span'); pill.className = 'pill ' + d.state; pill.textContent = MI_STATE[d.state];
-      act.append(pill);
-      if (d.canUpload) {
-        const b = document.createElement('button'); b.className = 'sm'; b.textContent = d.uploadLabel;
-        b.addEventListener('click', () => openUpload(d));
-        act.append(b);
-      }
-      row.append(left, act);
-      list.append(row);
+  function pfFlash(text) {
+    $('pf-flash').textContent = text;
+    $('pf-flash').hidden = !text;
+  }
+
+  function renderProfile(r) {
+    pfInfo = r;
+    const f = r.fields;
+    const put = (id, v) => { $(id).textContent = v || '–'; };
+    put('pf-name', r.shownName);
+    $('pf-nick').textContent = f.nickname ? 'ชื่อเล่น: ' + f.nickname : '';
+    put('pf-official', r.officialName);
+    put('pf-id', r.employeeId);
+    put('pf-position', r.position);
+    put('pf-workplace', r.workplace);
+    put('pf-type', r.typeLabel);
+    put('pf-start', r.startDate);
+    put('pf-service', r.service);
+    put('pf-phone', f.phone);
+    put('pf-email', f.email);
+    put('pf-address', f.current_address);
+    put('pf-ename', f.emergency_name);
+    put('pf-erel', f.emergency_relation);
+    put('pf-ephone', f.emergency_phone);
+  }
+
+  function showPhoto(base64) {
+    $('pf-img').src = base64 ? 'data:image/jpeg;base64,' + base64 : '';
+    $('pf-img').hidden = !base64;
+    $('pf-noimg').style.display = base64 ? 'none' : '';
+  }
+
+  async function loadPhoto() {
+    try {
+      const r = await callEngine({ action: 'myPhoto' });
+      if (r.ok && r.photo) showPhoto(r.photo);
+    } catch (e) { /* the placeholder stays */ }
+  }
+
+  // The picture is cut to a square from the middle and shrunk to 480 px before it leaves the phone.
+  function squarePhoto(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const side = Math.min(img.width, img.height), size = Math.min(480, side);
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const g = c.getContext('2d');
+        g.fillStyle = '#fff'; g.fillRect(0, 0, size, size);
+        g.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, size, size);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+      img.src = url;
     });
   }
 
-  // ---------- Contract: read, sign, download ----------
-  let ctData = null, ctDrawn = 0;
-  const ctCanvas = () => $('ct-canvas');
-
-  function ctPoint(e) {
-    const c = ctCanvas(), b = c.getBoundingClientRect();
-    return { x: (e.clientX - b.left) * c.width / b.width, y: (e.clientY - b.top) * c.height / b.height };
+  function boxError(id, text) {
+    $(id).textContent = text;
+    $(id).style.display = text ? 'block' : 'none';
   }
-  (function ctPad() {
-    const c = ctCanvas(), g = c.getContext('2d');
-    g.lineWidth = 5; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#0B1B4D';
-    let down = false;
-    c.addEventListener('pointerdown', e => { down = true; c.setPointerCapture(e.pointerId); const p = ctPoint(e); g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + 0.1, p.y + 0.1); g.stroke(); e.preventDefault(); });
-    c.addEventListener('pointermove', e => { if (!down) return; const p = ctPoint(e); g.lineTo(p.x, p.y); g.stroke(); ctDrawn++; e.preventDefault(); });
-    const up = () => { down = false; };
-    c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-    $('ct-clear').addEventListener('click', () => { g.clearRect(0, 0, c.width, c.height); ctDrawn = 0; });
-  })();
 
-  async function openContract() {
-    $('loading-text').textContent = 'กำลังเปิดสัญญา…';
-    show('s-loading');
-    const r = await callEngine({ action: 'contractGet' });
-    if (!r.ok) { const n = notOk(r); return n; }
-    ctData = r;
-    $('ct-text').textContent = r.text;
-    $('ct-error').textContent = ''; $('ct-dl-error').textContent = '';
-    const signed = r.status !== 'ready';
-    const complete = r.status === 'completed';
-    $('ct-sign-wrap').hidden = signed;
-    $('ct-signed').hidden = !signed;
-    $('btn-ct-dl').hidden = !complete;
-    $('ct-sub').textContent = signed ? '' : 'กรุณาอ่านให้ครบ แล้วเซ็นชื่อด้านล่าง';
-    if (signed) $('ct-signed-text').textContent = complete
-      ? '✔ สัญญาครบทั้งสองฝ่ายแล้ว (เสร็จสมบูรณ์เมื่อ ' + r.completedAt + ') · รหัสตรวจสอบ ' + r.fingerprint
-      : '✔ คุณลงนามแล้วเมื่อ ' + r.signedAt + ' · ตอนนี้รอบริษัทลงนาม เมื่อเสร็จแล้วคุณจะได้รับข้อความใน LINE และดาวน์โหลดสำเนาฉบับสมบูรณ์ได้ที่หน้านี้';
-    else {
-      $('ct-agree').checked = false; $('ct-id4').value = '';
-      ctCanvas().getContext('2d').clearRect(0, 0, 600, 300); ctDrawn = 0;
-    }
-    show('s-contract');
-    $('ct-text').scrollTop = 0;
-  }
-  $('btn-mi-contract').addEventListener('click', openContract);
-  $('btn-ct-back').addEventListener('click', () => show('s-myinfo'));
-
-  $('btn-ct-sign').addEventListener('click', async () => {
-    const err = t => { $('ct-error').textContent = t; };
-    err('');
-    if (!$('ct-agree').checked) { err(MESSAGES.CONTRACT_AGREE_REQUIRED); return; }
-    if (ctDrawn < 8) { err('กรุณาเซ็นชื่อในกรอบ'); return; }
-    const id4 = $('ct-id4').value.trim();
-    if (id4.length !== 4) { err('กรุณากรอกเลขท้ายบัตรประชาชน 4 หลัก'); return; }
-    const btn = $('btn-ct-sign');
-    btn.disabled = true; btn.textContent = 'กำลังลงนาม…';
+  $('btn-pf-photo').addEventListener('click', () => { $('pf-file').value = ''; $('pf-file').click(); });
+  $('pf-file').addEventListener('change', async e => {
+    const file = e.target.files[0];
+    if (!file || pfBusy) return;
+    const btn = $('btn-pf-photo');
+    pfBusy = true; btn.disabled = true; $('btn-pf-edit').disabled = true; btn.textContent = 'กำลังบันทึก…';
+    boxError('pf-photo-error', ''); pfFlash('');
     try {
-      const data = ctCanvas().toDataURL('image/png').split(',')[1];
-      const r = await callEngine({ action: 'contractSign', contractId: ctData.id, agree: true, idLast4: id4, signature: { type: 'image/png', data: data } });
-      if (r.ok) {
-        miFlash = 'ลงนามสัญญาจ้างเรียบร้อยแล้ว';
-        miInfo.contract = { status: 'signed', signedAt: r.signedAt.split(' เวลา')[0], completedAt: '' };
-        renderMyInfo(miInfo);
-        await openContract();
-      } else if (r.code === 'LINE_AUTH_FAILED') {
-        liff.logout(); liff.login();
-      } else {
-        err(MESSAGES[r.code] || MESSAGES.SERVER_ERROR);
-      }
-    } catch (e) {
-      err(MESSAGES.NETWORK);
+      let data;
+      try { data = await squarePhoto(file); } catch (x) { boxError('pf-photo-error', MESSAGES.PROFILE_PHOTO_BAD); return; }
+      const r = await callEngine({ action: 'myPhotoSave', photo: { type: 'image/jpeg', data: data } });
+      if (r.ok) { showPhoto(data); pfFlash('เปลี่ยนรูปแล้ว'); }
+      else if (r.code === 'LINE_AUTH_FAILED') { liff.logout(); liff.login(); }
+      else boxError('pf-photo-error', MESSAGES[r.code] || MESSAGES.SERVER_ERROR);
+    } catch (x) {
+      boxError('pf-photo-error', MESSAGES.NETWORK);
     } finally {
-      btn.disabled = false; btn.textContent = 'ลงนามสัญญา';
+      pfBusy = false; btn.disabled = false; $('btn-pf-edit').disabled = false; btn.textContent = 'เปลี่ยนรูป';
     }
   });
 
-  $('btn-ct-dl').addEventListener('click', async () => {
-    const box = $('ct-dl-error');
-    box.textContent = '';
-    const btn = $('btn-ct-dl');
-    btn.disabled = true;
-    try {
-      const r = await callEngine({ action: 'contractPdf' });
-      if (!r.ok) { box.textContent = MESSAGES[r.code] || MESSAGES.SERVER_ERROR; return; }
-      const bin = atob(r.data), bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      const file = new File([bytes], r.fileName, { type: 'application/pdf' });
-      await saveFile(file);
-      if (androidInLine()) box.textContent = 'หากบันทึกไฟล์ไม่ได้ในแอป LINE กรุณาขอสำเนาจากฝ่ายบุคคล';
-    } catch (e) {
-      box.textContent = MESSAGES.NETWORK;
-    } finally {
-      btn.disabled = false;
-    }
-  });
+  // What the edit form held when it was opened: only fields that differ from this are sent.
+  let pfStart = {};
 
-  function openUpload(d) {
-    miDoc = d;
-    $('up-title').textContent = d.name;
-    $('up-hint').textContent = d.hint;
-    $('up-label-wrap').hidden = !d.needsLabel;
-    $('up-label').value = '';
-    $('up-file').value = '';
-    $('up-file').accept = d.imageOnly ? 'image/*' : 'image/*,application/pdf';
-    $('up-file-name').textContent = 'ยังไม่ได้เลือกไฟล์';
-    document.querySelector('#s-upload .file-pick').classList.remove('has-file');
-    $('up-file-hint').textContent = d.imageOnly ? 'รูปถ่ายเท่านั้น' : 'รูป (JPG, PNG) หรือ PDF ไม่เกิน 5 MB';
-    $('up-consent').checked = false;
-    $('up-error').textContent = '';
-    show('s-upload');
-  }
-
-  $('up-file').addEventListener('change', e => {
-    const f = e.target.files[0];
-    $('up-file-name').textContent = f ? f.name : 'ยังไม่ได้เลือกไฟล์';
-    document.querySelector('#s-upload .file-pick').classList.toggle('has-file', !!f);
+  $('btn-pf-edit').addEventListener('click', () => {
+    const sel = $('pe-emergency_relation');
+    sel.innerHTML = '';
+    sel.add(new Option('เลือกความสัมพันธ์', ''));
+    pfInfo.relations.forEach(x => sel.add(new Option(x, x)));
+    const now = pfInfo.fields.emergency_relation;
+    if (now && pfInfo.relations.indexOf(now) < 0) sel.add(new Option(now, now));   // typed by HR in the sheet
+    PF_FIELDS.forEach(k => { $('pe-' + k).value = pfInfo.fields[k] || ''; pfStart[k] = $('pe-' + k).value.trim(); });
+    boxError('pe-error', '');
+    pfFlash('');
+    show('s-myedit');
   });
-  $('btn-up-back').addEventListener('click', () => show('s-myinfo'));
-  $('btn-up-send').addEventListener('click', async () => {
-    const err = t => { $('up-error').textContent = t; };
-    err('');
-    const f = $('up-file').files[0];
-    if (miDoc.needsLabel && !$('up-label').value.trim()) { err(MESSAGES.LABEL_REQUIRED); return; }
-    if (!f) { err('กรุณาเลือกไฟล์'); return; }
-    if (!$('up-consent').checked) { err(MESSAGES.CONSENT_REQUIRED); return; }
-    const btn = $('btn-up-send');
-    btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  $('btn-pe-cancel').addEventListener('click', () => show('s-myinfo'));
+
+  $('btn-pe-save').addEventListener('click', async () => {
+    boxError('pe-error', '');
+    const changes = {};
+    PF_FIELDS.forEach(k => { const v = $('pe-' + k).value.trim(); if (v !== pfStart[k]) changes[k] = v; });
+    if (!$('pe-phone').value.trim()) { boxError('pe-error', MESSAGES.PHONE_REQUIRED); return; }
+    if (!Object.keys(changes).length) { show('s-myinfo'); return; }
+    const btn = $('btn-pe-save');
+    btn.disabled = true; $('btn-pe-cancel').disabled = true; btn.textContent = 'กำลังบันทึก…';
     try {
-      let file;
-      try { file = await readCertificate(f); } catch (e) { err(MESSAGES.EMPDOC_BAD_TYPE); return; }
-      const r = await callEngine({ action: 'myDocUpload', docType: miDoc.code, label: $('up-label').value.trim(), file: file, consent: true });
+      const r = await callEngine({ action: 'myInfoSave', changes: changes });
       if (r.ok) {
-        miFlash = 'ส่ง' + miDoc.name + 'ให้ HR แล้ว';
-        renderMyInfo(Object.assign({}, miInfo, r.info));
+        renderProfile(r.info);
+        pfFlash('บันทึกแล้ว');
         show('s-myinfo');
       } else if (r.code === 'LINE_AUTH_FAILED') {
         liff.logout(); liff.login();
       } else {
-        err(MESSAGES[r.code] || MESSAGES.SERVER_ERROR);
+        const label = r.field && document.querySelector('label[for="pe-' + r.field + '"]');
+        const where = label ? (r.field.indexOf('emergency_') === 0 ? 'ผู้ติดต่อฉุกเฉิน · ' : '') + label.textContent + ': ' : '';
+        boxError('pe-error', where + (MESSAGES[r.code] || MESSAGES.SERVER_ERROR));
       }
     } catch (e) {
-      err(MESSAGES.NETWORK);
+      boxError('pe-error', MESSAGES.NETWORK);
     } finally {
-      btn.disabled = false; btn.textContent = 'ส่งให้ HR';
+      btn.disabled = false; $('btn-pe-cancel').disabled = false; btn.textContent = 'บันทึก';
     }
   });
 
