@@ -320,7 +320,7 @@
           <li>เบอร์โทรศัพท์ วันเกิด และเลขบัตร 4 ตัวท้าย เพื่อยืนยันตัวตน</li>
           <li>ข้อมูลการทำงานที่คุณส่งผ่านระบบ เช่น การลา การลงเวลา และคำขอเอกสาร</li>
           <li>รูปถ่ายตอนลงเวลาเข้า-ออกงาน (เก็บ 90 วันแล้วลบ)</li>
-          <li>ข้อมูลในเมนู "ข้อมูลของฉัน" ได้แก่ ชื่อที่แสดง ชื่อเล่น อีเมล ที่อยู่ปัจจุบัน และรูปโปรไฟล์ (รูปเห็นได้เฉพาะคุณและฝ่ายบุคคล)</li>
+          <li>ข้อมูลในเมนู "ข้อมูลของฉัน" ได้แก่ ชื่อ ชื่อเล่น อีเมล ที่อยู่ปัจจุบัน และรูปโปรไฟล์ (รูปเห็นได้เฉพาะคุณและฝ่ายบุคคล)</li>
           <li>ชื่อ ความสัมพันธ์ และเบอร์โทรศัพท์ของผู้ติดต่อกรณีฉุกเฉิน (โปรดแจ้งให้บุคคลนั้นทราบก่อนให้ข้อมูล)</li>
         </ul>
         <h2>วัตถุประสงค์</h2>
@@ -639,9 +639,9 @@
         <button class="secondary sm" id="btn-pe-photo">เปลี่ยนรูป</button>
         <div class="error" id="pe-photo-error"></div>
       </div>
-      <label for="pe-firstName">ชื่อที่แสดง</label>
+      <label for="pe-firstName">ชื่อ</label>
       <input type="text" class="ro" id="pe-firstName" readonly tabindex="-1">
-      <label for="pe-lastName">นามสกุลที่แสดง</label>
+      <label for="pe-lastName">นามสกุล</label>
       <input type="text" class="ro" id="pe-lastName" readonly tabindex="-1">
       <label for="pe-nickname">ชื่อเล่น</label>
       <input type="text" class="ro" id="pe-nickname" readonly tabindex="-1">
@@ -879,10 +879,9 @@
     box.style.display = text ? 'block' : 'none';
   }
 
-  // After the identity check the engine switches the person's LINE menu. LINE shows the new menu when the chat is reopened.
-  function menuNote(r, justRegistered) {
+  // After the identity check the engine switches the person's LINE menu. Staff are told only when the switch failed.
+  function menuNote(r) {
     if (r.menuFailed) return ' · เมนูของคุณยังเปลี่ยนไม่สำเร็จ กรุณาปิดแล้วเปิดแชท HR onLine ใหม่ หากยังไม่เปลี่ยนให้แจ้งฝ่ายบุคคล';
-    if (justRegistered || r.menuNew) return ' · กรุณาปิดแล้วเปิดแชท HR onLine ใหม่ เมนูพนักงานของคุณจะขึ้นมาให้';
     return '';
   }
 
@@ -1204,7 +1203,7 @@
       if (r.ok) {
         $('regcode').value = '';
         if (r.pending) showDone('', r.message, 'start');
-        else showDone('ยืนยันตัวตนเรียบร้อยแล้ว', 'ยินดีต้อนรับคุณ' + (r.name || '') + ' บัญชี LINE ของคุณเชื่อมกับข้อมูลพนักงานเรียบร้อยแล้ว' + menuNote(r, true));
+        else showDone('ยืนยันตัวตนเรียบร้อยแล้ว', 'ยินดีต้อนรับคุณ' + (r.name || '') + ' บัญชี LINE ของคุณเชื่อมกับข้อมูลพนักงานเรียบร้อยแล้ว' + menuNote(r));
       } else if (r.code === 'LINE_AUTH_FAILED') {
         liff.logout(); liff.login();
       } else {
